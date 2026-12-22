@@ -1,0 +1,7 @@
+# SQL Server scripts
+Run scripts 01 through 04 on a new SQL Server instance to create and populate the database, then run 05 through 10 for analysis. If MeridianHealthIT and dbo.ITSupportTickets already exist, do not recreate them; start with validation. The import is self-contained and avoids local file permissions. The overdue query uses December 1, 2026 at midnight as a fixed reporting cutoff. The data is fictional.
+
+Scripts 01, 03 and 04 were recovered from the existing repository. Scripts 02 and 05-10 were reconstructed from the documented schema and analysis requirements.
+
+## Validation evidence
+The existing SQL Server database was queried successfully on December 21, 2026. [Counts and CSAT](../screenshots/10_SQL_Data_Validation.png), [SLA compliance](../screenshots/11_SQL_SLA_Validation.png), and [department volume](../screenshots/12_SQL_Department_Analysis.png) match the documented results. On December 21, 2026, all ten adapted scripts also ran successfully in a fresh isolated database on the same SQL Server instance. The [combined rebuild test](validation/Meridian_SQL_Rebuild_Check.sql) creates a new database and stops if it already exists. The [PASS screenshot](../screenshots/13_SQL_Rebuild_PASS.png) validates 500 total tickets, 468 completed, 32 unresolved, CSAT 3.41, and the performance query results. The rebuild script also checks the 329 SLA-met count. No original database was modified by the script.

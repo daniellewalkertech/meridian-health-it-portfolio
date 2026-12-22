@@ -1,0 +1,18 @@
+USE MeridianHealthIT;
+GO
+CREATE TABLE dbo.ITSupportTickets (
+ TicketID VARCHAR(20) PRIMARY KEY,
+ CreatedAt DATETIME2 NOT NULL,
+ Department VARCHAR(100) NOT NULL,
+ Category VARCHAR(100) NOT NULL,
+ Issue VARCHAR(200) NOT NULL,
+ Priority VARCHAR(20) NOT NULL,
+ AssignedTeam VARCHAR(100) NOT NULL,
+ Channel VARCHAR(30) NOT NULL,
+ Status VARCHAR(30) NOT NULL,
+ ResolvedAt DATETIME2 NULL,
+ SlaTargetHours INT NOT NULL,
+ FirstContactResolved BIT NULL,
+ CSATScore INT NULL
+);
+GO
